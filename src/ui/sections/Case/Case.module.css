@@ -1,51 +1,54 @@
 .intro,
-.chapter {
+.chapter,
+.next {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 var(--space-page);
+  padding-inline: var(--space-page);
 }
 
+/* Intro: info till vänster om linjen, rubrik + text till höger */
 .intro {
-  padding-top: 64px;
-  padding-bottom: 96px;
+  padding-top: 120px;
+  padding-bottom: 160px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 48px;
+  font-size: var(--text-s);
 }
 
 .back {
-  display: inline-block;
-  margin-bottom: 48px;
-  font-size: 15px;
   color: var(--color-muted);
   transition: color 0.2s ease;
 }
 
 .back:hover,
 .back:focus-visible {
-  color: var(--color-accent);
+  color: var(--color-ink);
 }
 
 .title {
   margin: 0;
-  font-weight: 500;
-  font-size: clamp(56px, 8vw, 128px);
-  line-height: 0.92;
-  letter-spacing: -0.045em;
+  font-weight: var(--weight-bold);
+  font-size: var(--text-xl);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
 }
 
 .summary {
-  max-width: 34ch;
-  margin: 40px 0 0;
-  font-size: 20px;
+  max-width: 38ch;
+  margin: 32px 0 0;
+  font-size: var(--text-m);
   line-height: 1.45;
 }
 
 .meta {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 320px));
-  gap: 24px 64px;
-  margin: 64px 0 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--color-ink);
-  font-size: 15px;
+  gap: 24px;
+  margin: 0;
 }
 
 .meta dt {
@@ -62,7 +65,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 6px;
+  gap: 4px;
 }
 
 .projectLink {
@@ -71,48 +74,66 @@
 
 .projectLink:hover,
 .projectLink:focus-visible {
-  color: var(--color-accent);
+  color: var(--color-muted);
 }
 
+/* Kapitel: nummer till vänster, titel till höger */
 .chapter {
+  padding-bottom: 160px;
   scroll-margin-top: 24px;
 }
 
-.chapter {
-  padding-bottom: 120px;
-}
-
 .chapterTitle {
-  display: flex;
-  gap: 16px;
-  align-items: baseline;
-  margin: 0 0 32px;
-  padding-top: 16px;
-  border-top: 1px solid var(--color-line);
-  font-size: clamp(28px, 3vw, 40px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  margin: 0 0 40px;
+  font-size: var(--text-l);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.03em;
 }
 
 .number {
-  color: var(--color-accent);
+  color: var(--color-muted);
+  font-weight: var(--weight-regular);
 }
 
+/* Galleriet följer linjen: vänster/höger sida, olika storlekar, förskjutet i höjd */
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--split-gap);
+  row-gap: 96px;
+  align-items: start;
 }
 
 .item {
   margin: 0;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: 4px;
+}
+
+/* Rytm i fyra steg som upprepas */
+.item:nth-child(4n + 1) {
+  width: 80%;
+  justify-self: end; /* kramar linjen */
+}
+
+.item:nth-child(4n + 2) {
+  width: 100%;
+  margin-top: 160px; /* förskjuten nedåt */
+}
+
+.item:nth-child(4n + 3) {
+  width: 100%;
+}
+
+.item:nth-child(4n + 4) {
+  width: 60%;
+  margin-top: 240px;
 }
 
 .wide {
   grid-column: 1 / -1;
+  width: 100% !important;
+  margin-top: 0 !important;
   aspect-ratio: auto;
 }
 
@@ -127,32 +148,44 @@
   object-fit: cover;
 }
 
+/* Nästa case: etikett till vänster, namn till höger */
 .next {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 48px var(--space-page) 96px;
-  border-top: 1px solid var(--color-ink);
+  padding-top: 80px;
+  padding-bottom: 120px;
+  align-items: baseline;
 }
 
 .nextLabel {
-  font-size: 15px;
+  font-size: var(--text-s);
   color: var(--color-muted);
 }
 
 .nextTitle {
-  font-weight: 500;
-  font-size: clamp(40px, 6vw, 96px);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-xl);
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
   transition: color 0.2s ease;
 }
 
 .next:hover .nextTitle,
 .next:focus-visible .nextTitle {
-  color: var(--color-accent);
+  color: var(--color-muted);
+}
+
+@media (max-width: 720px) {
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+  }
+
+  .item {
+    width: 100% !important;
+    margin-top: 0 !important;
+  }
+
+  .side {
+    align-items: flex-start;
+    margin-bottom: 48px;
+  }
 }

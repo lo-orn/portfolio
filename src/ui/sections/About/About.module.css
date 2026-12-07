@@ -1,0 +1,33 @@
+.about {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 160px var(--space-page) 0;
+}
+
+.heading {
+  margin: 0 0 40px;
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
+}
+
+.list {
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.row {
+  align-items: baseline;
+}
+
+.label {
+  font-size: var(--text-s);
+  color: var(--color-muted);
+}
+
+.value {
+  margin: 0;
+  font-size: var(--text-m);
+  font-weight: var(--weight-regular);
+  letter-spacing: -0.02em;
+}

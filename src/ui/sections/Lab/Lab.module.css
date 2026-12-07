@@ -7,7 +7,6 @@
 .heading {
   margin: 0 0 24px;
   padding-top: 16px;
-  border-top: 1px solid var(--color-ink);
   font-size: 15px;
   font-weight: 600;
 }
@@ -17,8 +16,9 @@
   height: clamp(360px, 50vw, 600px);
   overflow: hidden;
   border-radius: 4px;
-  background: var(--color-ink);
+  background: var(--color-white);
   color: var(--color-paper);
+  border: solid black 1px;
 }
 
 .bar {

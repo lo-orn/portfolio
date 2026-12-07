@@ -2,47 +2,34 @@
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 120px var(--space-page);
-  display: flex;
-  justify-content: space-between;
-}
-
-.heroCopy{
-  display: flex;
-  flex-direction: column;
-}
-
-.body {
-  max-width: 34ch;
-  margin: 40px 0 0;
-  font-size: 20px;
-  line-height: 1.45;
 }
 
 .title {
   margin: 0;
-  font-weight: 500;
-  font-size: clamp(64px, 9vw, 152px);
-  line-height: 0.92;
-  letter-spacing: -0.045em;
+  font-weight: var(--weight-bold);
+  font-size: var(--text-xl);
+  line-height: 1.1;
+  letter-spacing: -0.048em;
 }
 
-.accent {
-  font-style: normal;
-  color: var(--color-accent);
+.intro {
+  align-items: end;
 }
 
-.figure {
-  width: 320px;
-  flex-shrink: 0;
+.label {
   margin: 0;
+  font-size: var(--text-s);
+  color: var(--color-muted);
 }
 
-.image {
-  width: 100%;
-  height: auto;
+.statement {
+  margin-top: 120px;
 }
-.caption {
-  margin-top: 10px;
-  font-size: 13px;
-  color: var(--color-muted);
+
+.statement p {
+  margin: 0;
+  font-size: var(--text-l);
+  font-weight: var(--weight-regular);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }

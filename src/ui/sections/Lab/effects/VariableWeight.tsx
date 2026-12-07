@@ -9,7 +9,7 @@ export default function VariableWeight() {
   function handleMove(event: React.PointerEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
     const ratio = (event.clientX - rect.left) / rect.width;
-    setWeight(Math.round(400 + ratio * 300));
+    setWeight(Math.round(100 + ratio * 800));
   }
 
   return (

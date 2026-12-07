@@ -6,22 +6,27 @@ const links = ['work', 'lab', 'about', 'contact'];
 
 export default function Header() {
   return (
-    <header className={styles.header}>
+    <header className={`split ${styles.header}`}>
       <Link href="/">Lo Eklöf Örnestål</Link>
-      <nav aria-label="main">
-        <ul className={styles.list}>
-          {links.map((link) => (
-            <li key={link}>
-              <a className={styles.link} href={`/#${link}`}>
-                {link}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <p className={styles.status}>
-        Stockholm <Clock /> · Intern at Most Studios
-      </p>
+
+      <div className={styles.right}>
+        <p className={styles.status}>
+          Stockholm <Clock />
+          <br />
+          Intern at Most Studios
+        </p>
+        <nav aria-label="Main">
+          <ul className={styles.list}>
+            {links.map((link) => (
+              <li key={link}>
+                <a className={styles.link} href={`/#${link}`}>
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
     </header>
   );
 }

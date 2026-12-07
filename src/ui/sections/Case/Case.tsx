@@ -50,40 +50,45 @@ function shape(media: Media) {
 export default function Case({ work, next }: CaseProps) {
   return (
     <main>
-      <section className={styles.intro}>
-        <Link className={styles.back} href="/#work">
-          ← All work
-        </Link>
-        <h1 className={styles.title}>{work.client}</h1>
-        <p className={styles.summary}>{work.summary}</p>
+      <section className={`split ${styles.intro}`}>
+        <div className={styles.side}>
+          <Link className={styles.back} href="/#work">
+            ← All work
+          </Link>
 
-        <dl className={styles.meta}>
-          <div>
-            <dt>Role</dt>
-            <dd>{work.role}</dd>
-          </div>
-          <div>
-            <dt>Projects</dt>
-            <dd>
-              <ol className={styles.projects}>
-                {work.chapters.map((chapter, index) => (
-                  <li key={chapter.title}>
-                    <a className={styles.projectLink} href={`#chapter-${index + 1}`}>
-                      {chapter.title}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </dd>
-          </div>
-        </dl>
+          <dl className={styles.meta}>
+            <div>
+              <dt>Role</dt>
+              <dd>Art director</dd>
+            </div>
+            <div>
+              <dt>Selected projects</dt>
+              <dd>
+                <ol className={styles.projects}>
+                  {work.chapters.map((chapter, index) => (
+                    <li key={chapter.title}>
+                      <a className={styles.projectLink} href={`#chapter-${index + 1}`}>
+                        {chapter.title}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div>
+          <h1 className={styles.title}>{work.client}</h1>
+          <p className={styles.summary}>{work.summary}</p>
+        </div>
       </section>
 
       {work.chapters.map((chapter, chapterIndex) => (
         <section key={chapter.title} id={`chapter-${chapterIndex + 1}`} className={styles.chapter}>
-          <h2 className={styles.chapterTitle}>
+          <h2 className={`split ${styles.chapterTitle}`}>
             <span className={styles.number}>{String(chapterIndex + 1).padStart(2, '0')}</span>
-            {chapter.title}
+            <span>{chapter.title}</span>
           </h2>
           <div className={styles.gallery}>
             {chapter.media.map((media, mediaIndex) => (
@@ -98,7 +103,7 @@ export default function Case({ work, next }: CaseProps) {
         </section>
       ))}
 
-      <Link className={styles.next} href={`/work/${next.slug}`}>
+      <Link className={`split ${styles.next}`} href={`/work/${next.slug}`}>
         <span className={styles.nextLabel}>Next case</span>
         <span className={styles.nextTitle}>{next.client} →</span>
       </Link>

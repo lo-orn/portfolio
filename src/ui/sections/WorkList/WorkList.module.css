@@ -7,57 +7,97 @@
 .heading {
   margin: 0 0 24px;
   padding-top: 16px;
-  border-top: 1px solid var(--color-ink);
-  font-size: 15px;
-  font-weight: 600;
+  font-size: var(--text-s);
+  font-weight: var(--weight-bold);
 }
 
 .list {
-  flex: 1;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px 24px;
   padding: 28px 0;
-  border-bottom: 1px solid var(--color-line);
-  transition: padding 0.35s ease, color 0.2s ease;
+  align-items: baseline;
+  transition: color 0.2s ease;
 }
 
 .row:hover,
 .row:focus-visible {
-  padding-left: 16px;
   color: var(--color-accent);
 }
 
+/* Glider isär från linjen på hover */
+.client,
+.role {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.row:hover .client,
+.row:focus-visible .client {
+  transform: translateX(-12px);
+}
+
+.row:hover .role,
+.row:focus-visible .role {
+  transform: translateX(12px);
+}
+
 .client {
-  font-size: clamp(32px, 4vw, 56px);
-  font-weight: 500;
+  display: inline-block;
+  font-size: var(--text-l);
+  font-weight: var(--weight-bold);
   letter-spacing: -0.03em;
   line-height: 1;
 }
 
 .role {
-  font-size: 15px;
+  display: inline-block;
+  font-size: var(--text-s);
   color: var(--color-muted);
 }
-.layout {
-  display: flex;
-  gap: 40px;
+/* Bilden svävar på höger sida om linjen, mitt i fönstret */
+.preview {
+  position: fixed;
+  top: 50%;
+  left: calc(50% + var(--split-gap) / 2);
+  width: 280px;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 0.3s ease;
 }
 
-.preview {
-  width: 320px;
-  flex-shrink: 0;
-  margin: 0;
-  position: relative;
-  overflow: hidden;
+.previewOn {
+  opacity: 1;
+}
+
+/* Liten bild i raden – bara på mobil */
+.thumb {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .preview {
+    display: none;
+  }
+
+  .thumb {
+    display: block;
+    order: -1; /* hamnar överst i raden fast den står sist i koden */
+    position: relative;
+    aspect-ratio: 4 / 5;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .thumb img {
+    object-fit: cover;
+  }
 }
 
 .image {
@@ -72,10 +112,4 @@
 .active {
   opacity: 1;
   transform: scale(1);
-}
-
-@media (max-width: 720px) {
-  .preview {
-    display: none;
-  }
 }

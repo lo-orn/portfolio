@@ -1,11 +1,21 @@
 :root {
   --color-ink: #121212;
-  --color-paper: #f3f2ee;
+  --color-white: #ffffff;
   --color-muted: #55534e;
-  --color-line: #d6d3cc;
+  --color-line: #e2e2e2;
   --color-accent: #1c2de8;
 
+  /* Typsystem: 2 vikter, 5 storlekar */
+  --weight-regular: 400;
+  --weight-bold: 600;
+  --text-s: 14px;                           /* etiketter, meny, meta */
+  --text-m: clamp(17px, 1.4vw, 20px);       /* brödtext */
+  --text-l: clamp(26px, 3vw, 44px);         /* listor, kapitel, ingress */
+  --text-xl: clamp(40px, 5.5vw, 88px);      /* sidrubriker */
+  --text-xxl: clamp(64px, 10vw, 160px);     /* ett enda stort ögonblick: Say hi */
+
   --space-page: 40px;
+  --split-gap: clamp(32px, 5vw, 80px); /* avstånd mellan kolumnerna, linjen står mitt i */
   --max-width: 1360px;
 }
 
@@ -19,8 +29,54 @@ body {
   margin: 0;
   font-family: var(--font-sans), system-ui, sans-serif;
   color: var(--color-ink);
-  background: var(--color-paper);
+  background: var(--color-white);
   -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+content: '';
+position: fixed;
+top: 0;
+left: 50%;
+width: 1px;
+height: 100%;
+background: var(--color-line);
+pointer-events: none;
+z-index: -1; /* bakom allt innehåll, så bilder och film täcker linjen */
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--split-gap);
+}
+
+.split>:first-child {
+ text-align: right;
+}
+
+@media (max-width: 720px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .split > :first-child {
+    text-align: left;
+  }
+
+  body::before {
+    display: none;
+  }
+}
+
+/* Syns inte, men läses upp av skärmläsare */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 a {
