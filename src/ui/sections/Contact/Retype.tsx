@@ -25,5 +25,6 @@ export default function Retype({ text }: { text: string }) {
     return () => clearTimeout(id);
   }, [shown, text]);
 
-  return <>{shown}</>;
+  // Ett osynligt mellanslag när texten är tom, så raden aldrig krymper till noll
+  return <>{shown || '\u00a0'}</>;
 }
