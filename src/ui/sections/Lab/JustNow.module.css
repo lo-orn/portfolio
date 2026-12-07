@@ -13,14 +13,14 @@
 
 .label {
   margin: 0 0 auto;
-  font-size: 15px;
+  font-size: var(--text-s);
   opacity: 0.6;
 }
 
 .title {
   margin: 0;
-  font-size: clamp(56px, 9vw, 140px);
-  font-weight: 500;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
   letter-spacing: -0.045em;
   line-height: 0.92;
 }
@@ -28,13 +28,13 @@
 .text {
   max-width: 34ch;
   margin: 0;
-  font-size: 20px;
+  font-size: var(--text-m);
   line-height: 1.45;
 }
 
 .tech {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--text-s);
   opacity: 0.7;
 }
 

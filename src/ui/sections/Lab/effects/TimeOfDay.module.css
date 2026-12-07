@@ -10,8 +10,8 @@
 
 .time {
   margin: 0;
-  font-size: clamp(72px, 14vw, 220px);
-  font-weight: 500;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
   letter-spacing: -0.05em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -19,5 +19,5 @@
 
 .caption {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--text-m);
 }

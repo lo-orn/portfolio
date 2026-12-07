@@ -10,14 +10,14 @@
 
 .word {
   margin: 0;
-  font-size: clamp(64px, 13vw, 200px);
+  font-size: var(--text-xl);
   letter-spacing: -0.045em;
   line-height: 1;
 }
 
 .readout {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--text-s);
   opacity: 0.6;
   font-variant-numeric: tabular-nums;
 }

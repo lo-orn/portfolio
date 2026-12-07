@@ -10,8 +10,8 @@
   display: grid;
   place-items: center;
   margin: 0;
-  font-size: clamp(32px, 5vw, 72px);
-  font-weight: 500;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
   letter-spacing: -0.03em;
   opacity: 0.3;
 }
