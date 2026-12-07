@@ -12,7 +12,7 @@
   --text-m: clamp(17px, 1.4vw, 20px);       /* brödtext */
   --text-l: clamp(26px, 3vw, 44px);         /* listor, kapitel, ingress */
   --text-xl: clamp(40px, 5.5vw, 88px);      /* sidrubriker */
-  --text-xxl: clamp(64px, 10vw, 160px);     /* ett enda stort ögonblick: Say hi */
+  --text-xxl: clamp(56px, 9vw, 140px);     /* ett enda stort ögonblick: Say hi */
 
   --space-page: 40px;
   --split-gap: clamp(32px, 5vw, 80px); /* avstånd mellan kolumnerna, linjen står mitt i */
