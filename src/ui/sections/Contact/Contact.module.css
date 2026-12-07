@@ -20,13 +20,8 @@
   font-weight: var(--weight-bold);
   line-height: 0.9;
   letter-spacing: -0.05em;
-  transition: color 0.2s ease;
 }
 
-.say:hover,
-.say:focus-visible {
-  color: var(--color-muted);
-}
 
 /* Små länkar längst ner */
 .links {
