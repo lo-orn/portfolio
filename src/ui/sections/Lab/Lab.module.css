@@ -17,7 +17,7 @@
   overflow: hidden;
   border-radius: 4px;
   background: var(--color-white);
-  color: var(--color-paper);
+  color: var(--color-white);
   border: solid black 1px;
 }
 
@@ -64,5 +64,5 @@
 .shuffle:hover,
 .shuffle:focus-visible {
   background: var(--color-ink);
-  color: var(--color-paper);
+  color: var(--color-white);
 }

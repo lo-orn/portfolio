@@ -29,6 +29,6 @@
 
 .button:hover,
 .button:focus-visible {
-  background: var(--color-paper);
+  background: var(--color-white);
   color: var(--color-ink);
 }
