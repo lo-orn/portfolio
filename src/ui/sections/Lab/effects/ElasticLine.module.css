@@ -24,6 +24,6 @@
 
 .path {
   fill: none;
-  stroke: var(--color-white);
+  stroke: currentColor;
   stroke-width: 2;
 }
