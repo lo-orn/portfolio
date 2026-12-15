@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import JustNow from './JustNow';
+import DesignSystem from './DesignSystem';
 import styles from './Lab.module.css';
 
 // Client only: the effect is picked at random, so the server can't render the same one.
@@ -15,7 +15,7 @@ export default function Lab() {
     <section id="lab" className={styles.lab}>
       <h2 className={styles.heading}>Lab</h2>
       <LabBox />
-      <JustNow />
+      <DesignSystem />
     </section>
   );
 }
