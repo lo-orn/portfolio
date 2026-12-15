@@ -18,8 +18,8 @@ export default function Hero() {
       </div>
 
       <div className={`split ${styles.statement}`}>
-        <p>Looks right.</p>
-        <p>Works too.</p>
+        <p>From Figma</p>
+        <p>to production</p>
       </div>
     </section>
   );

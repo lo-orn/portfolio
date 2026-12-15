@@ -1,7 +1,7 @@
 .contact {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 160px var(--space-page) 32px;
+  padding: var(--space-section) var(--space-page) 32px;
 }
 
 /* Stora "Say / hi" */
@@ -26,7 +26,7 @@
 /* Små länkar längst ner */
 .links {
   list-style: none;
-  margin: 160px 0 0;
+  margin: var(--space-section) 0 0;
   padding: 0;
   font-size: var(--text-s);
 }

@@ -1,7 +1,7 @@
 .about {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 160px var(--space-page) 0;
+  padding: var(--space-section) var(--space-page) 0;
 }
 
 .heading {

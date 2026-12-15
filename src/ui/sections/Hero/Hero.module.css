@@ -1,7 +1,7 @@
 .hero {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 120px var(--space-page);
+  padding: var(--space-block) var(--space-page);
 }
 
 .title {
@@ -23,7 +23,7 @@
 }
 
 .statement {
-  margin-top: 120px;
+  margin-top: var(--space-block);
 }
 
 .statement p {
@@ -32,4 +32,14 @@
   font-weight: var(--weight-regular);
   line-height: 1.1;
   letter-spacing: -0.03em;
+}
+
+@media (max-width: 720px) {
+  .intro {
+    row-gap: 24px;
+  }
+
+  .statement {
+    row-gap: 4px;
+  }
 }

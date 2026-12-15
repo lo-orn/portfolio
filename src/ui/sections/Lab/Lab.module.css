@@ -1,7 +1,7 @@
 .lab {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 var(--space-page) 120px;
+  padding: 0 var(--space-page) var(--space-block);
 }
 
 .heading {

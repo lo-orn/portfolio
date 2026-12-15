@@ -17,6 +17,8 @@
   --space-page: 40px;
   --split-gap: clamp(32px, 5vw, 80px); /* avstånd mellan kolumnerna, linjen står mitt i */
   --max-width: 1360px;
+  --space-block: clamp(56px, 9vw, 120px);   /* mellan delar i en sektion */
+  --space-section: clamp(72px, 12vw, 160px); /* mellan sektioner */
 }
 
 *,
