@@ -4,7 +4,7 @@ export default function DesignSystem() {
   return (
     <div className={`split ${styles.row}`}>
       <div>
-        <p className={styles.label}>Project</p>
+        <p className={styles.label}>Work in progress</p>
         <h3 className={styles.title}>Design system</h3>
       </div>
       <div className={styles.body}>
