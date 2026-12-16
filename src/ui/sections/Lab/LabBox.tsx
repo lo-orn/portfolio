@@ -4,10 +4,19 @@ import dynamic from 'next/dynamic';
 import { useState } from 'react';
 import styles from './Lab.module.css';
 
-const effects = [
+type LabEffect = {
+  name: string;
+  description: string;
+  touchDescription?: string;
+  mouseOnly?: boolean;
+  Effect: React.ComponentType;
+};
+
+const allEffects: LabEffect[] = [
   {
     name: 'Image trail',
     description: 'Selected work, following your cursor.',
+    touchDescription: 'Selected work, following your finger.',
     Effect: dynamic(() => import('./effects/ImageTrail')),
   },
   {
@@ -23,11 +32,13 @@ const effects = [
   {
     name: 'Text scramble',
     description: 'Hover to decode a new line.',
+    touchDescription: 'Tap to decode a new line.',
     Effect: dynamic(() => import('./effects/TextScramble')),
   },
   {
     name: 'Magnetic buttons',
     description: 'Buttons that lean towards you.',
+    mouseOnly: true,
     Effect: dynamic(() => import('./effects/Magnetic')),
   },
   {
@@ -48,6 +59,7 @@ const effects = [
   {
     name: 'Spotlight',
     description: 'A torch over a hidden image.',
+    touchDescription: 'Drag to light up a hidden image.',
     Effect: dynamic(() => import('./effects/Spotlight')),
   },
   {
@@ -57,10 +69,21 @@ const effects = [
   },
 ];
 
-const randomIndex = () => Math.floor(Math.random() * effects.length);
+// Touch screens have no hover, so skip mouse-only effects there.
+// LabBox only renders in the browser (ssr: false), so matchMedia is safe here.
+function getEffects() {
+  const isTouch = window.matchMedia('(pointer: coarse)').matches;
+  return allEffects
+    .filter((effect) => !(isTouch && effect.mouseOnly))
+    .map((effect) => ({
+      ...effect,
+      description: (isTouch && effect.touchDescription) || effect.description,
+    }));
+}
 
 export default function LabBox() {
-  const [index, setIndex] = useState(randomIndex);
+  const [effects] = useState(getEffects);
+  const [index, setIndex] = useState(() => Math.floor(Math.random() * effects.length));
   const { name, description, Effect } = effects[index];
 
   function shuffle() {

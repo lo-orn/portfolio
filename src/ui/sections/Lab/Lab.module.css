@@ -66,3 +66,11 @@
   background: var(--color-ink);
   color: var(--color-white);
 }
+
+/* Touch: let the finger drive the effect instead of scrolling the page */
+@media (pointer: coarse) {
+  .box {
+    height: clamp(280px, 80vw, 400px);
+    touch-action: none;
+  }
+}
